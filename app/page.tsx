@@ -1,12 +1,10 @@
-import React from "react";
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
 
-const page = () => {
-  return (
-    <div>
-      <h1>Ghost AI</h1>
-      <p>Welcome to the home page!</p>
-    </div>
-  );
-};
+const signInUrl = process.env.NEXT_PUBLIC_CLERK_SIGN_IN_URL || "/sign-in";
 
-export default page;
+export default async function HomePage() {
+  const { userId } = await auth();
+
+  redirect(userId ? "/editor" : signInUrl);
+}

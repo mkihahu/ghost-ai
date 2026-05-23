@@ -10,12 +10,14 @@ import { cn } from "@/lib/utils";
 interface EditorLayoutProps {
   children: ReactNode;
   navbarCenter?: ReactNode;
+  navbarRight?: ReactNode;
   className?: string;
 }
 
 export function EditorLayout({
   children,
   navbarCenter,
+  navbarRight,
   className,
 }: EditorLayoutProps) {
   const [isProjectSidebarOpen, setIsProjectSidebarOpen] = useState(false);
@@ -26,6 +28,7 @@ export function EditorLayout({
         isSidebarOpen={isProjectSidebarOpen}
         onToggleSidebar={() => setIsProjectSidebarOpen((isOpen) => !isOpen)}
         centerContent={navbarCenter}
+        rightContent={navbarRight}
       />
       <ProjectSidebar
         isOpen={isProjectSidebarOpen}
