@@ -10,6 +10,7 @@ interface EditorNavbarProps {
   isSidebarOpen: boolean;
   onToggleSidebar: () => void;
   centerContent?: ReactNode;
+  rightContent?: ReactNode;
   className?: string;
 }
 
@@ -17,6 +18,7 @@ export function EditorNavbar({
   isSidebarOpen,
   onToggleSidebar,
   centerContent,
+  rightContent,
   className,
 }: EditorNavbarProps) {
   const SidebarIcon = isSidebarOpen ? PanelLeftClose : PanelLeftOpen;
@@ -45,7 +47,7 @@ export function EditorNavbar({
         {centerContent}
       </div>
 
-      <div aria-hidden="true" className="flex items-center justify-end" />
+      <div className="flex items-center justify-end">{rightContent}</div>
     </header>
   );
 }
